@@ -1,19 +1,10 @@
-# Efficient Road-Scene Semantic Segmentation
+# Road scene segmentation
 
-This project explores semantic segmentation for autonomous-driving scenes under a combined accuracy and computational-cost objective. The work begins with a large fully convolutional baseline, evaluates more modern alternatives, and finishes with a lightweight FastSCNN-style model designed to preserve useful spatial detail at a small fraction of the baseline's compute.
+I compared how accurately models labelled 19 types of objects and surfaces in road photos and how much computation each prediction required.
 
-The task assigns one of 19 semantic classes to every image pixel. Performance is measured with mean Intersection over Union (mIoU), while computational cost is measured in GFLOPs.
+I measured how closely each predicted region matched the labelled area using mean intersection over union (mIoU). SegFormer had the highest overlap at **68.9%**. FastSCNN used about one seventh as much computation per image (2.17 versus 15.52 billion floating-point operations, or GFLOPs), with **44.58%** overlap.
 
-## Final result
-
-The selected FastSCNN model achieved:
-
-- **0.4458 mIoU** (44.58%);
-- **2.17 GFLOPs**;
-- **1.58 million parameters**;
-- an accuracy-efficiency score of approximately **20.54 mIoU-per-GFLOP units**.
-
-The main improvement was efficiency: the original FCN baseline required 66.97 GFLOPs, while the final model used 2.17 GFLOPs.
+The efficiency score divides mIoU in percentage points by GFLOPs. FastSCNN scored 20.54. Inference time was not measured in this comparison.
 
 ## Experiment summary
 
@@ -22,7 +13,7 @@ The main improvement was efficiency: the original FCN baseline required 66.97 GF
 | Baseline FCN | 0.284 | 66.97 | 0.42 |
 | Baseline SegFormer | 0.689 | 15.52 | 4.44 |
 | SegFormer pruned with knowledge distillation | 0.552 | 7.35 | 7.52 |
-| **FastSCNN final model** | **0.445** | **2.17** | **20.54** |
+| **FastSCNN final model** | **0.4458** | **2.17** | **20.54** |
 
 SegFormer produced the highest raw mIoU, but FastSCNN provided the best reported accuracy-to-compute trade-off and was therefore selected as the final competition model.
 
